@@ -1,0 +1,448 @@
+
+/* =================================
+   MOMBIZAPP - MAIN STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F4F7F5;
+    color: #26352D;
+    min-height: 100vh;
+}
+
+/* APPLICATION HEADER */
+
+.app-header {
+    background: #244638;
+    color: white;
+    padding: 25px 20px;
+}
+
+.app-header h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.app-header p {
+    font-size: 14px;
+    color: #D5E5DC;
+}
+
+/* MAIN CONTENT */
+
+#app-container {
+    padding: 20px 16px;
+    padding-bottom: 100px;
+}
+
+/* SCREEN MANAGEMENT */
+
+.app-screen {
+    display: none;
+}
+
+.app-screen.active {
+    display: block;
+}
+
+.app-screen h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #244638;
+}
+
+.app-screen p {
+    color: #68776D;
+    font-size: 14px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    padding: 10px 5px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+
+    box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+    z-index: 1000;
+}
+
+/* NAVIGATION BUTTONS */
+
+.nav-btn {
+    border: none;
+    background: transparent;
+
+    color: #7B887F;
+    font-size: 12px;
+    font-weight: bold;
+
+    padding: 12px 8px;
+    min-height: 48px;
+    flex: 1;
+
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.nav-btn.active {
+    background: #E5EFE9;
+    color: #244638;
+}
+
+/* BUTTON INTERACTION */
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn:active {
+    transform: scale(0.96);
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (min-width: 600px) {
+    #app-container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .app-header {
+        padding-left: max(20px, calc((100% - 700px) / 2));
+    }
+
+    .bottom-nav {
+        max-width: 700px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* =================================
+   SALES SCREEN COMPONENTS
+================================= */
+
+/* FORM AND CART CARDS */
+
+.form-card,
+.cart-card,
+.sales-history {
+    background: #FFFFFF;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* SECTION HEADINGS */
+
+.form-card h3,
+.cart-card h3,
+.sales-history h3 {
+    color: #244638;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+/* FORM LABELS */
+
+.form-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 7px;
+    color: #45574B;
+}
+
+/* INPUTS AND SELECT MENUS */
+
+.form-card input,
+.form-card select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid #D9E2DC;
+    border-radius: 9px;
+    background: #FAFCFA;
+    font-size: 15px;
+    color: #26352D;
+    outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    border-color: #347653;
+}
+
+/* GENERAL BUTTONS */
+
+.form-card button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: #244638;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* CART */
+
+#cart-items {
+    margin-top: 12px;
+}
+
+.empty-message {
+    color: #87938B;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+/* CART TOTAL */
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #E5EBE6;
+    margin-top: 18px;
+    padding-top: 16px;
+    font-size: 15px;
+}
+
+.cart-total strong {
+    color: #244638;
+    font-size: 20px;
+}
+
+/* CUSTOMER CREDIT FIELD */
+
+#customer-section {
+    margin-top: 10px;
+}
+
+#customer-section[hidden] {
+    display: none;
+}
+
+/* COMPLETE SALE BUTTON */
+
+#complete-sale-btn {
+    background: #347653;
+}
+
+/* SMALL PHONE SUPPORT */
+
+@media (max-width: 380px) {
+    .form-card,
+    .cart-card,
+    .sales-history {
+        padding: 14px;
+    }
+}
+
+/* =================================
+   STOCK MANAGEMENT
+================================= */
+
+#view-stock > h2 {
+    margin-bottom: 10px;
+}
+
+#view-stock .form-card {
+    margin-top: 20px;
+}
+
+/* PRODUCT INVENTORY ITEMS */
+
+.stock-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #E5EBE6;
+}
+
+.stock-item:last-child {
+    border-bottom: none;
+}
+
+.stock-item h4 {
+    color: #244638;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.stock-item p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* LOW STOCK WARNING */
+
+.low-stock {
+    color: #B66A19;
+    font-weight: bold;
+}
+
+/* STOCK ACTION BUTTONS */
+
+.stock-item button {
+    min-height: 40px;
+    padding: 8px 14px;
+    margin-top: 10px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 7px;
+    background: #E5EFE9;
+    color: #244638;
+    font-weight: bold;
+}
+
+/* =================================
+   CREDIT MANAGEMENT
+================================= */
+
+#view-credit > h2 {
+    margin-bottom: 10px;
+}
+
+/* CREDIT TOTAL */
+
+#total-credit-display {
+    display: block;
+    font-size: 28px;
+    color: #244638;
+    margin: 12px 0;
+}
+
+/* CREDIT LIST ITEMS */
+
+.credit-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #E5EBE6;
+}
+
+.credit-item:last-child {
+    border-bottom: none;
+}
+
+.credit-item h4 {
+    color: #244638;
+    margin-bottom: 6px;
+}
+
+.credit-item p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.credit-item button {
+    min-height: 42px;
+    padding: 10px 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #E5EFE9;
+    color: #244638;
+    font-weight: bold;
+}
+
+/* =================================
+   BUSINESS SUMMARY
+================================= */
+
+#view-summary > h2 {
+    margin-bottom: 10px;
+}
+
+/* BIRTHDAY BANNER */
+
+.birthday-banner {
+    background: #244638;
+    color: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.birthday-banner h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.birthday-banner p {
+    color: #D5E5DC;
+    font-size: 13px;
+}
+
+/* SUMMARY GRID */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* SUMMARY CARDS */
+
+.summary-card {
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.summary-card span {
+    display: block;
+    color: #68776D;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-card strong {
+    display: block;
+    color: #244638;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+/* SUMMARY TRANSACTIONS */
+
+#summary-sales-list {
+    margin-top: 12px;
+}
+
+/* BACKUP SECTION */
+
+#view-summary .form-card p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 350px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}

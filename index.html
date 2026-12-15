@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#244638">
+
+    <title>MomBizApp</title>
+
+  <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- APPLICATION HEADER -->
+    <header class="app-header">
+        <h1>MomBizApp</h1>
+        <p>Your business, organised.</p>
+    </header>
+
+    <!-- MAIN APPLICATION CONTENT -->
+    <main id="app-container">
+
+        <!-- SALES SCREEN -->
+
+<section id="view-sales" class="app-screen active">
+
+    <h2>New Sale</h2>
+    <p>Add products to the customer's shopping cart.</p>
+
+    <!-- PRODUCT SELECTION -->
+
+    <div class="form-card">
+
+        <h3>Add Product</h3>
+
+        <label for="sale-product">Select Product</label>
+        <select id="sale-product">
+            <option value="">Choose a product</option>
+        </select>
+
+        <label for="sale-unit">Selling Unit</label>
+        <select id="sale-unit">
+            <option value="individual">Individual</option>
+            <option value="bulk">Bulk / Pack</option>
+        </select>
+
+        <label for="sale-quantity">Quantity</label>
+        <input
+            type="number"
+            id="sale-quantity"
+            min="1"
+            step="1"
+            placeholder="Enter quantity"
+        >
+
+        <button type="button" id="add-to-cart-btn">
+            Add to Cart
+        </button>
+
+    </div>
+
+    <!-- SHOPPING CART -->
+
+    <div class="cart-card">
+
+        <h3>Shopping Cart</h3>
+
+        <div id="cart-items">
+
+            <p class="empty-message">
+                No products added yet.
+            </p>
+
+        </div>
+
+        <div class="cart-total">
+
+            <span>Total Amount</span>
+
+            <strong id="cart-total">
+                P 0.00
+            </strong>
+
+        </div>
+
+    </div>
+
+    <!-- PAYMENT SECTION -->
+
+    <div class="form-card">
+
+        <h3>Payment Details</h3>
+
+        <label for="sale-payment">
+            Payment Method
+        </label>
+
+        <select id="sale-payment">
+
+            <option value="cash">Cash</option>
+
+            <option value="mobile">
+                Mobile Money
+            </option>
+
+            <option value="credit">
+                Credit
+            </option>
+
+        </select>
+
+        <div id="customer-section" hidden>
+
+            <label for="sale-customer">
+                Customer Name
+            </label>
+
+            <input
+                type="text"
+                id="sale-customer"
+                placeholder="Enter customer name"
+            >
+
+        </div>
+
+        <button type="button" id="complete-sale-btn">
+            Complete Sale
+        </button>
+
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+
+    <div class="sales-history">
+
+        <h3>Recent Sales</h3>
+
+        <div id="sales-list">
+
+            <p class="empty-message">
+                No transactions recorded yet.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- STOCK SCREEN -->
+
+<section id="view-stock" class="app-screen">
+
+    <h2>Stock Management</h2>
+    <p>Manage your products and inventory.</p>
+
+    <!-- ADD PRODUCT -->
+
+    <div class="form-card">
+
+        <h3>Register New Product</h3>
+
+        <label for="product-name">Product Name</label>
+        <input type="text" id="product-name"
+               placeholder="e.g. Tomato Sauce">
+
+<label for="product-category">Category</label>
+<input
+    type="text"
+    id="product-category"
+    list="category-options"
+    placeholder="Enter or choose a category"
+>
+
+<datalist id="category-options">
+    <option value="Food">
+    <option value="Drinks">
+    <option value="Snacks">
+    <option value="Groceries">
+    <option value="Toiletries">
+    <option value="Household">
+    <option value="Other">
+</datalist>
+
+        <label for="product-cost">Cost Price (per unit)</label>
+        <input type="number" id="product-cost"
+               min="0" step="0.01"
+               placeholder="Purchase cost">
+
+        <label for="product-price">Individual Selling Price</label>
+        <input type="number" id="product-price"
+               min="0" step="0.01"
+               placeholder="Selling price">
+
+        <label for="product-bulk-price">Bulk Selling Price</label>
+        <input type="number" id="product-bulk-price"
+               min="0" step="0.01"
+               placeholder="Price per pack">
+
+        <label for="product-pack-size">Units per Pack</label>
+        <input type="number" id="product-pack-size"
+               min="1" step="1"
+               placeholder="e.g. 12">
+
+        <label for="product-stock">Initial Stock (individual units)</label>
+        <input type="number" id="product-stock"
+               min="0" step="1"
+               placeholder="Available quantity">
+
+        <label for="product-low-stock">Low Stock Warning Level</label>
+        <input type="number" id="product-low-stock"
+               min="0" step="1"
+               value="5">
+
+        <button type="button" id="add-product-btn">
+            Add Product
+        </button>
+
+    </div>
+
+    <!-- RESTOCK -->
+
+    <div class="form-card">
+
+        <h3>Restock Products</h3>
+
+        <label for="restock-product">
+            Select Product
+        </label>
+
+        <select id="restock-product">
+            <option value="">Choose a product</option>
+        </select>
+
+        <label for="restock-unit">Restock Unit</label>
+
+        <select id="restock-unit">
+            <option value="individual">Individual</option>
+            <option value="bulk">Pack / Carton</option>
+        </select>
+
+        <label for="restock-quantity">Quantity Purchased</label>
+
+        <input type="number"
+               id="restock-quantity"
+               min="1"
+               step="1"
+               placeholder="Enter quantity">
+
+        <button type="button" id="restock-btn">
+            Update Stock
+        </button>
+
+    </div>
+
+    <!-- INVENTORY LIST -->
+
+    <div class="sales-history">
+
+        <h3>Available Products</h3>
+
+        <div id="stock-list">
+
+            <p class="empty-message">
+                No products registered yet.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- CREDIT SCREEN -->
+
+<section id="view-credit" class="app-screen">
+
+    <h2>Customer Credit</h2>
+    <p>Manage outstanding customer payments.</p>
+
+    <!-- CREDIT OVERVIEW -->
+
+    <div class="cart-card">
+
+        <h3>Total Outstanding Credit</h3>
+
+        <strong id="total-credit-display">
+            P 0.00
+        </strong>
+
+        <p>Money customers still owe the business.</p>
+
+    </div>
+
+    <!-- CUSTOMER REPAYMENT -->
+
+    <div class="form-card">
+
+        <h3>Record Repayment</h3>
+
+        <label for="repayment-customer">
+            Select Customer
+        </label>
+
+        <select id="repayment-customer">
+
+            <option value="">
+                Choose a customer
+            </option>
+
+        </select>
+
+        <label for="repayment-amount">
+            Amount Received (BWP)
+        </label>
+
+        <input
+            type="number"
+            id="repayment-amount"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter amount received"
+        >
+
+        <button type="button" id="record-repayment-btn">
+            Record Repayment
+        </button>
+
+    </div>
+
+    <!-- CUSTOMER DEBT LIST -->
+
+    <div class="sales-history">
+
+        <h3>Outstanding Debts</h3>
+
+        <div id="credit-list">
+
+            <p class="empty-message">
+                No outstanding debts.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- SUMMARY SCREEN -->
+
+<section id="view-summary" class="app-screen">
+
+    <h2>Business Summary</h2>
+    <p>Understand how your business is performing.</p>
+
+    <!-- BIRTHDAY BANNER -->
+
+    <div class="birthday-banner" id="birthday-banner">
+        <h3>A special business, a special day!</h3>
+        <p>Wishing you growth, success and prosperity.</p>
+    </div>
+
+    <!-- DAILY PERFORMANCE -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <span>Today's Sales</span>
+            <strong id="today-sales">P 0.00</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Today's Profit</span>
+            <strong id="today-profit">P 0.00</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Total Stock Value</span>
+            <strong id="stock-value">P 0.00</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Unpaid Credit</span>
+            <strong id="total-credit">P 0.00</strong>
+        </div>
+
+    </div>
+
+    <!-- SALES ACTIVITY -->
+
+    <div class="sales-history">
+
+        <h3>Recent Transactions</h3>
+
+        <div id="summary-sales-list">
+
+            <p class="empty-message">
+                No transactions recorded yet.
+            </p>
+
+        </div>
+
+    </div>
+  
+    <!-- BACKUP AND RESTORE -->
+
+    <div class="form-card">
+
+        <h3>Data Backup</h3>
+
+        <p>Protect your business records by saving a backup.</p>
+
+        <button type="button" id="export-btn">
+            Save Backup
+        </button>
+
+        <button type="button" id="import-btn">
+            Restore Backup
+        </button>
+
+        <input
+            type="file"
+            id="import-file"
+            accept=".json,application/json"
+            hidden
+        >
+
+    </div>
+
+</section>
+
+
+</section>
+
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button id="nav-sales" class="nav-btn active"
+                data-target="view-sales">
+            Sales
+        </button>
+
+        <button id="nav-stock" class="nav-btn"
+                data-target="view-stock">
+            Stock
+        </button>
+
+        <button id="nav-credit" class="nav-btn"
+                data-target="view-credit">
+            Credit
+        </button>
+
+        <button id="nav-summary" class="nav-btn"
+                data-target="view-summary">
+            Summary
+        </button>
+
+    </nav>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js")
+                .then(() => {
+                    console.log("MomBizApp offline support registered.");
+                })
+                .catch(error => {
+                    console.error("Service worker registration failed:", error);
+                });
+        });
+    }
+    </script>
+  
+    <script src="app.js"></script>
+
+</body>
+</html>
