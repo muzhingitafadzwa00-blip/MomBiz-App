@@ -446,3 +446,256 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =================================
+   MOMBIZAPP CINEMATIC INTRODUCTION
+================================= */
+
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0D3722;
+    overflow: hidden;
+    visibility: visible;
+    opacity: 1;
+}
+
+.splash-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* STAGE 1: STATISTICAL M */
+
+#opening-mark {
+    position: absolute;
+    width: min(65vw, 280px);
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#splash-screen.stage-mark #opening-mark {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* STAGE 2: SLOGANS */
+
+#opening-slogans {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 22%;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+#splash-screen.stage-slogans #opening-slogans {
+    opacity: 1;
+}
+
+.splash-tagline,
+.splash-slogan {
+    opacity: 0;
+    transform: translateY(12px);
+    color: #E7BC62;
+}
+
+#splash-screen.stage-slogans .splash-tagline {
+    animation: sloganReveal 0.8s ease forwards;
+}
+
+#splash-screen.stage-slogans .splash-slogan {
+    animation: sloganReveal 0.8s ease 0.8s forwards;
+    color: #E8E8DD;
+}
+
+.splash-tagline {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.splash-slogan {
+    font-size: 15px;
+}
+
+/* STAGE 3: GOLD LINE */
+
+#opening-divider {
+    position: absolute;
+    bottom: 36%;
+    left: 14%;
+    width: 72%;
+    height: 2px;
+    background: #C9A34E;
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+#splash-screen.stage-divider #opening-divider {
+    animation: lineReveal 0.9s ease forwards;
+}
+
+/* STAGE 4: FINAL IDENTITY */
+
+#final-identity {
+    position: absolute;
+    top: 12%;
+    left: 0;
+    right: 0;
+    bottom: 39%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+#splash-screen.stage-identity #final-identity {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#identity-logo {
+    display: block;
+    width: min(68vw, 420px);
+    max-height: calc(100% - 45px);
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: normal;
+}
+
+#final-identity h1 {
+    color: #E7BC62;
+    font-size: 42px;
+    margin-top: -12px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION EFFECTS */
+
+@keyframes sloganReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineReveal {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Hide the opening M when the slogans begin */
+
+#splash-screen.stage-slogans #opening-mark {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+
+/* STAGE 3: GOLD LINE */
+
+#opening-divider {
+    position: absolute;
+    bottom: 29%;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: #C9A34E;
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+#splash-screen.stage-divider #opening-divider {
+    animation: lineReveal 0.9s ease forwards;
+}
+
+/* STAGE 4: FINAL IDENTITY */
+
+#final-identity {
+    position: absolute;
+    top: 6%;
+    left: 0;
+    right: 0;
+    bottom: 43%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+#splash-screen.stage-identity #final-identity {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#identity-logo {
+    display: block;
+    width: min(55vw, 330px);
+    max-height: calc(100% - 50px);
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: normal;
+}
+
+
+#final-identity h1 {
+    color: #E7BC62;
+    font-size: 42px;
+    margin-top: -12px;
+    letter-spacing: 1px;
+}
+
+/* FINAL EXIT */
+
+#splash-screen.splash-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+/* ANIMATION EFFECTS */
+
+@keyframes sloganReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineReveal {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Hide the opening M when the slogans begin */
+
+#splash-screen.stage-slogans #opening-mark {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+  /* Hide bottom navigation during the opening */
+
+body:has(#splash-screen) .bottom-nav {
+    visibility: hidden;
+}

@@ -1,6 +1,7 @@
 // ========================================
 // MOMBIZAPP - SCREEN NAVIGATION
 // ========================================
+alert("MOMBIZAPP JAVASCRIPT IS RUNNING");
 
 const screens = document.querySelectorAll(".app-screen");
 const navButtons = document.querySelectorAll(".nav-btn");
@@ -1494,3 +1495,59 @@ renderCart();
 renderSales();
 renderCredit();
 renderSummary();
+
+
+
+// =================================
+// MOMBIZAPP CINEMATIC INTRODUCTION
+// =================================
+
+function startMomBizIntroduction() {
+
+    const splashScreen =
+        document.getElementById("splash-screen");
+
+    if (!splashScreen) return;
+
+    // Stage 1: Forest-green opening
+    setTimeout(() => {
+        splashScreen.classList.add("stage-mark");
+    }, 500);
+
+    // Stage 2: M disappears, slogans appear
+    setTimeout(() => {
+        splashScreen.classList.remove("stage-mark");
+        splashScreen.classList.add("stage-slogans");
+    }, 2200);
+
+    // Stage 3: Gold line appears
+    setTimeout(() => {
+        splashScreen.classList.add("stage-divider");
+    }, 4300);
+
+    // Stage 4: Complete botanical identity appears
+    setTimeout(() => {
+        splashScreen.classList.add("stage-identity");
+    }, 5500);
+
+    // Finish: Reveal the application
+    setTimeout(() => {
+        splashScreen.classList.add("splash-hidden");
+
+        setTimeout(() => {
+            splashScreen.remove();
+        }, 1100);
+
+    }, 9000);
+}
+
+// Start safely, whether the page has loaded or not
+if (document.readyState === "complete") {
+    startMomBizIntroduction();
+} else {
+    window.addEventListener(
+        "load",
+        startMomBizIntroduction,
+        { once: true }
+    );
+}

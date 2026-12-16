@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "mombizapp-v1";
+const CACHE_NAME = "mombizapp-v2";
 
 const APP_FILES = [
     "./",
@@ -8,7 +8,8 @@ const APP_FILES = [
     "./app.js",
     "./manifest.json",
     "./icons/mombizapp-icon-192.png",
-    "./icons/mombizapp-icon-512.png"
+    "./icons/mombizapp-icon-512.png",
+    "./icons/mombizapp-identity.png"
 ];
 
 // Install and cache application files
@@ -28,7 +29,10 @@ self.addEventListener("activate", event => {
         caches.keys().then(cacheNames => {
             return Promise.all(
                 cacheNames
-                    .filter(name => name.startsWith("mombizapp-") && name !== CACHE_NAME)
+                    .filter(name =>
+                        name.startsWith("mombizapp-") &&
+                        name !== CACHE_NAME
+                    )
                     .map(name => caches.delete(name))
             );
         })
@@ -44,8 +48,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(
         caches.open(CACHE_NAME).then(cache => {
             return cache.match(event.request).then(cachedResponse => {
-                return cachedResponse ||
-                    fetch(event.request);
+                return cachedResponse || fetch(event.request);
             });
         })
     );
